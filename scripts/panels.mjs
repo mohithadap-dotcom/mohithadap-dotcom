@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { mountains, line, SHORE, NIGHT, TEXT, SOFT } from "./intro.mjs";
 import { skyline } from "./skyline.mjs";
+import { LOGOS } from "./logos.mjs";
 import { summarise, month, dayMonth } from "./calendar.mjs";
 
 const ORANGE = "#ffb765";
@@ -69,11 +70,11 @@ const ACHIEVEMENTS = [
 ];
 
 const TOOLS = [
-  ["Languages", { TypeScript: "#3f8be0", JavaScript: "#f7df1e", Python: "#5a9fd4", C: "#a8b9cc", "C++": "#5c9bd6" }],
-  ["Frontend", { React: "#61dafb", "Next.js": "#ffffff", Vite: "#a97bff", Tailwind: "#38bdf8" }],
-  ["Backend & databases", { FastAPI: "#19b5a5", "Node.js": "#6cc24a", Express: "#ffffff", PostgreSQL: "#6d9ed4", Supabase: "#3ecf8e" }],
-  ["Cloud, DevOps & tooling", { Docker: "#2496ed", Vercel: "#ffffff", Git: "#f05032", GitHub: "#ffffff", "GitHub Actions": "#4a9dff", Postman: "#ff6c37", "VS Code": "#22a7f2", Railway: "#c58bff" }],
-  ["IoT & embedded", { Arduino: "#12b3bb", "Raspberry Pi": "#ee4a78" }],
+  ["Languages", ["TypeScript", "JavaScript", "Python", "C", "C++"]],
+  ["Frontend", ["React", "Next.js", "Vite", "Tailwind"]],
+  ["Backend & databases", ["FastAPI", "Node.js", "Express", "PostgreSQL", "Supabase"]],
+  ["Cloud, DevOps & tooling", ["Docker", "Vercel", "Git", "GitHub", "GitHub Actions", "Postman", "VS Code", "Railway"]],
+  ["IoT & embedded", ["Arduino", "Raspberry Pi"]],
 ];
 
 // ---------------------------------------------------------------- setting text
@@ -84,7 +85,7 @@ const escape = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 /** Roughly how wide text is. Errs wide, because the font depends on the visitor's device. */
 function measure(text, size, weight = 400) {
   let em = 0;
-  for (const c of text) em += /[iljtfr.,:;'|!()\- ]/.test(c) ? 0.31 : /[mwMW@%]/.test(c) ? 0.87 : /[A-Z0-9&]/.test(c) ? 0.65 : 0.55;
+  for (const c of text) em += /[iljtfr.,:;'|!()\- ]/.test(c) ? 0.31 : /[mwMW@%]/.test(c) ? 0.87 : /[A-Z0-9&+]/.test(c) ? 0.65 : 0.55;
   return em * size * (weight > 500 ? 1.05 : 1);
 }
 
@@ -315,22 +316,23 @@ function tools(s) {
   const col = heading(column(s.m, s.gap, s.w - s.m * 2), "Languages & tools", s).space(26);
   let { y } = col;
   const size = s.wide ? 22 : 27;
-  const ch = size * 2.05;
+  const ch = size * 2.15;
+  const logo = size * 1.3;
   const left = s.wide ? s.m + 300 : s.m;
   let out = "";
   for (const [group, items] of TOOLS) {
     out += `<text x="${s.m}" y="${n1(y + (s.wide ? ch / 2 + size * 0.35 : size))}" font-size="${size}" fill="${SOFT}">${escape(group)}</text>`;
     if (!s.wide) y += size * 1.7;
     let x = left;
-    for (const [name, colour] of Object.entries(items)) {
-      const width = measure(name, size, 600) + size * 2.1;
+    for (const name of items) {
+      const width = measure(name, size, 600) + logo + size * 1.7;
       if (x + width > s.w - s.m) {
         x = left;
         y += ch + 12;
       }
       out += `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(width)}" height="${n1(ch)}" rx="${n1(ch / 2)}" fill="${RAISED}"/>` +
-        `<circle cx="${n1(x + size * 0.92)}" cy="${n1(y + ch / 2)}" r="${n1(size * 0.27)}" fill="${colour}"/>` +
-        `<text x="${n1(x + size * 1.42)}" y="${n1(y + ch / 2 + size * 0.35)}" font-size="${size}" font-weight="600" fill="${TEXT}">${name}</text>`;
+        `<svg x="${n1(x + size * 0.7)}" y="${n1(y + (ch - logo) / 2)}" width="${n1(logo)}" height="${n1(logo)}" viewBox="0 0 128 128" fill="${TEXT}">${LOGOS[name]}</svg>` +
+        `<text x="${n1(x + logo + size * 1.1)}" y="${n1(y + ch / 2 + size * 0.35)}" font-size="${size}" font-weight="600" fill="${TEXT}">${name}</text>`;
       x += width + 12;
     }
     y += ch + (s.wide ? 22 : 32);
