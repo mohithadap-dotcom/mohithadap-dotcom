@@ -1,6 +1,7 @@
-<h1 align="center">Hey <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="30" width="30" alt=""> I'm Mohit Hadap</h1>
-
-<img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/intro-mobile.svg">
+  <img src="./assets/intro.svg" width="100%" alt="Mohit Hadap. The sun rises over a mountain lake and becomes the O in Mohit; the mountains are drawn from my past year of contributions.">
+</picture>
 
 ## 📌 About Me
 
@@ -69,18 +70,38 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="https://img.shields.io/badge/02-CLIMATE%20TECH-15803D?style=flat-square&labelColor=0D1117" alt="Project 2 — Climate technology"/>
+      <img src="https://img.shields.io/badge/02-AGENTIC%20AI-0F766E?style=flat-square&labelColor=0D1117" alt="Project 2 — Agentic AI"/>
+      <h3>Taskey-Harness</h3>
+      <p><strong>Desktop AI Agent for Windows</strong></p>
+      <p>Describe a goal in plain language and Taskey plans it, then works through it on your desktop, in Chrome, or in Gmail. By default, risky actions wait for your approval. Built in a team with <a href="https://github.com/AtharvaLakhe">AtharvaLakhe</a> and <a href="https://github.com/Sanskar-Dwivedi">Sanskar-Dwivedi</a>.</p>
+      <p><code>Python 3.12</code> <code>React 19</code> <code>TypeScript</code> <code>Gemini</code> <code>Playwright</code></p>
+      <a href="https://github.com/mohithadap-dotcom/Taskey-Harness"><img src="https://img.shields.io/badge/Explore%20Repository-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Explore Taskey-Harness repository"/></a>
+    </td>
+    <td width="45%" align="center" valign="middle">
+      <a href="https://github.com/mohithadap-dotcom/Taskey-Harness">
+        <img src="https://raw.githubusercontent.com/mohithadap-dotcom/Taskey-Harness/3168e3e8f9eb8a703d17f0c60a311b91b5780262/docs/screenshots/1.2.0/harness-home-1440x900.png" width="100%" alt="Taskey home screen asking what it should do, with a goal box and desktop agent status"/>
+      </a>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<table>
+  <tr>
+    <td width="45%" align="center" valign="middle">
+      <a href="https://github.com/mohithadap-dotcom/CarbonLedger">
+        <img src="./assets/carbonledger-showcase.png" width="100%" alt="CarbonLedger live carbon-credit operations dashboard"/>
+      </a>
+    </td>
+    <td valign="middle">
+      <img src="https://img.shields.io/badge/03-CLIMATE%20TECH-15803D?style=flat-square&labelColor=0D1117" alt="Project 3 — Climate technology"/>
       <h3>CarbonLedger</h3>
       <p><strong>Carbon Credit Marketplace & MRV Platform</strong></p>
       <p>A live registry for emissions monitoring, report verification, carbon-credit issuance, trading, and retirement, backed by a tamper-evident SHA-256 hash chain and real-time Server-Sent Events.</p>
       <p><code>React 19</code> <code>TypeScript</code> <code>Node.js</code> <code>SSE</code> <code>Groq</code></p>
       <a href="https://github.com/mohithadap-dotcom/CarbonLedger"><img src="https://img.shields.io/badge/Explore%20Repository-15803D?style=for-the-badge&logo=github&logoColor=white" alt="Explore CarbonLedger repository"/></a>
     </td>
-    <td width="45%" align="center" valign="middle">
-      <a href="https://github.com/mohithadap-dotcom/CarbonLedger">
-        <img src="./assets/carbonledger-showcase.png" width="100%" alt="CarbonLedger live carbon-credit operations dashboard"/>
-      </a>
-    </td>
   </tr>
 </table>
 
@@ -88,19 +109,19 @@
 
 <table>
   <tr>
-    <td width="45%" align="center" valign="middle">
-      <a href="https://github.com/mohithadap-dotcom/Rasberi-pi-vehicles-detection">
-        <img src="./assets/vehicle-detection-showcase.png" width="100%" alt="Raspberry Pi real-time YOLOv8 vehicle detection"/>
-      </a>
-    </td>
     <td valign="middle">
-      <img src="https://img.shields.io/badge/03-EDGE%20AI-BE123C?style=flat-square&labelColor=0D1117" alt="Project 3 — Edge AI"/>
+      <img src="https://img.shields.io/badge/04-EDGE%20AI-BE123C?style=flat-square&labelColor=0D1117" alt="Project 4 — Edge AI"/>
       <h3>Raspberry Pi Vehicle Detection</h3>
       <p><strong>Real-time YOLOv8 Multi-Object Tracking</strong></p>
       <p>A lightweight camera pipeline that tracks cars, motorcycles, buses, and trucks with Raspberry Pi CSI-camera support and an automatic USB-webcam fallback.</p>
       <p><code>Python</code> <code>YOLOv8</code> <code>OpenCV</code> <code>Picamera2</code> <code>Raspberry Pi</code></p>
       <a href="https://github.com/mohithadap-dotcom/Rasberi-pi-vehicles-detection"><img src="https://img.shields.io/badge/Explore%20Repository-BE123C?style=for-the-badge&logo=github&logoColor=white" alt="Explore Raspberry Pi Vehicle Detection repository"/></a>
     </td>
+    <td width="45%" align="center" valign="middle">
+      <a href="https://github.com/mohithadap-dotcom/Rasberi-pi-vehicles-detection">
+        <img src="./assets/vehicle-detection-showcase.png" width="100%" alt="Raspberry Pi real-time YOLOv8 vehicle detection"/>
+      </a>
+    </td>
   </tr>
 </table>
 
@@ -108,38 +129,18 @@
 
 <table>
   <tr>
-    <td valign="middle">
-      <img src="https://img.shields.io/badge/04-CIVIC%20TECH-D97706?style=flat-square&labelColor=0D1117" alt="Project 4 — Civic technology"/>
-      <h3>NagarNetra</h3>
-      <p><strong>AI-Powered Civic Road Accountability</strong></p>
-      <p>A pothole-reporting workflow that transforms road photos into severity assessments, evidence records, RTI-style complaints, live map entries, contractor accountability, and repair verification.</p>
-      <p><code>Next.js 15</code> <code>FastAPI</code> <code>YOLOv8</code> <code>Gemini</code> <code>Supabase</code></p>
-      <a href="https://github.com/mohithadap-dotcom/Nagar-Netra-New"><img src="https://img.shields.io/badge/Explore%20Repository-D97706?style=for-the-badge&logo=github&logoColor=white" alt="Explore NagarNetra repository"/></a>
-    </td>
     <td width="45%" align="center" valign="middle">
       <a href="https://github.com/mohithadap-dotcom/Nagar-Netra-New">
         <img src="./assets/nagarnetra-showcase.png" width="100%" alt="NagarNetra AI-powered civic road accountability platform"/>
       </a>
     </td>
-  </tr>
-</table>
-
-<br/>
-
-<table>
-  <tr>
-    <td width="45%" align="center" valign="middle">
-      <a href="https://github.com/mohithadap-dotcom/skills-swap-git-">
-        <img src="./assets/skillswap-showcase.png" width="100%" alt="SkillSwap AI-assisted peer learning marketplace"/>
-      </a>
-    </td>
     <td valign="middle">
-      <img src="https://img.shields.io/badge/05-EDTECH-7C3AED?style=flat-square&labelColor=0D1117" alt="Project 5 — Education technology"/>
-      <h3>SkillSwap</h3>
-      <p><strong>AI-Assisted Peer Learning Marketplace</strong></p>
-      <p>Analyzes public GitHub profiles, creates seven-domain skill profiles, matches students with complementary peers, maps local learning communities, and opens live Jitsi learning rooms.</p>
-      <p><code>Next.js 16</code> <code>React 19</code> <code>Groq</code> <code>Supabase</code> <code>Leaflet</code> <code>Jitsi</code></p>
-      <a href="https://github.com/mohithadap-dotcom/skills-swap-git-"><img src="https://img.shields.io/badge/Explore%20Repository-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="Explore SkillSwap repository"/></a>
+      <img src="https://img.shields.io/badge/05-CIVIC%20TECH-D97706?style=flat-square&labelColor=0D1117" alt="Project 5 — Civic technology"/>
+      <h3>NagarNetra</h3>
+      <p><strong>AI-Powered Civic Road Accountability</strong></p>
+      <p>A pothole-reporting workflow that transforms road photos into severity assessments, evidence records, RTI-style complaints, live map entries, contractor accountability, and repair verification.</p>
+      <p><code>Next.js 15</code> <code>FastAPI</code> <code>YOLOv8</code> <code>Gemini</code> <code>Supabase</code></p>
+      <a href="https://github.com/mohithadap-dotcom/Nagar-Netra-New"><img src="https://img.shields.io/badge/Explore%20Repository-D97706?style=for-the-badge&logo=github&logoColor=white" alt="Explore NagarNetra repository"/></a>
     </td>
   </tr>
 </table>

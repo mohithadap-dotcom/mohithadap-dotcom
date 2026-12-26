@@ -2,7 +2,8 @@
 //
 //   GITHUB_TOKEN=... GITHUB_USER=name node scripts/skyline.mjs
 //   node scripts/skyline.mjs calendar.json     (offline, from a saved calendar)
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { loadCalendar } from "./calendar.mjs";
 
 const LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
 
@@ -50,32 +51,6 @@ const formatDate = (date) =>
     year: "numeric",
     timeZone: "UTC",
   });
-
-async function fetchCalendar() {
-  const { GITHUB_TOKEN, GITHUB_USER } = process.env;
-  if (!GITHUB_TOKEN || !GITHUB_USER) throw new Error("Set GITHUB_TOKEN and GITHUB_USER");
-  const query = `query($login: String!) {
-    user(login: $login) {
-      contributionsCollection {
-        contributionCalendar {
-          totalContributions
-          weeks { contributionDays { date weekday contributionCount contributionLevel } }
-        }
-      }
-    }
-  }`;
-  const res = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: { Authorization: `bearer ${GITHUB_TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query, variables: { login: GITHUB_USER } }),
-  });
-  const body = await res.json();
-  const calendar = body.data?.user?.contributionsCollection?.contributionCalendar;
-  if (!res.ok || !calendar) {
-    throw new Error(`GitHub API ${res.status}: ${JSON.stringify(body.errors ?? body.message)}`);
-  }
-  return calendar;
-}
 
 function draw({ totalContributions, weeks }, theme) {
   const days = weeks.flatMap((week, col) =>
@@ -153,8 +128,7 @@ ${leader}
 `;
 }
 
-const file = process.argv[2];
-const calendar = file ? JSON.parse(readFileSync(file, "utf8")) : await fetchCalendar();
+const calendar = await loadCalendar(process.argv[2]);
 mkdirSync("assets", { recursive: true });
 for (const [name, theme] of Object.entries(THEMES)) {
   writeFileSync(`assets/skyline-${name}.svg`, draw(calendar, theme));

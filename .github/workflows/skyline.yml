@@ -1,4 +1,4 @@
-name: Contribution skyline
+name: Intro and skyline
 
 concurrency:
   group: skyline-${{ github.ref }}
@@ -17,8 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Draw skyline
-        run: node scripts/skyline.mjs
+      - name: Draw intro and skyline
+        run: node scripts/intro.mjs && node scripts/skyline.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
@@ -27,8 +27,8 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/skyline-light.svg assets/skyline-dark.svg
+          git add assets/intro.svg assets/intro-mobile.svg assets/skyline-light.svg assets/skyline-dark.svg
           git diff --staged --quiet && exit 0
-          git commit -m "chore: redraw contribution skyline"
+          git commit -m "chore: redraw intro and skyline"
           git pull --rebase
           git push
