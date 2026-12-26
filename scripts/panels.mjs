@@ -367,14 +367,19 @@ ${col.svg}`,
     });
 }
 
+/** An envelope on a tile the same shape as the LinkedIn logo. */
+const ENVELOPE = `<rect x="3" y="3" width="122" height="122" rx="9" fill="${ORANGE}"/><path d="M30 38H98A6 6 0 0 1 104 44V84A6 6 0 0 1 98 90H30A6 6 0 0 1 24 84V44A6 6 0 0 1 30 38ZM26 42L64 70L102 42" fill="none" stroke="${NIGHT}" stroke-width="8" stroke-linejoin="round"/>`;
+
 /** Half-width links under the night scene; the outer corners close the whole picture. */
-function link(s, text, side) {
+function link(s, text, icon, side) {
   const w = s.w / 2;
   const h = s.wide ? 130 : 140;
   const r = s.wide ? 22 : 18;
   const shape = side === "left" ? `M-9 -9H${w + 9}V${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V-9Z` : `M-9 -9H${w}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H-9Z`;
   const size = s.wide ? 34 : 40;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${text}"><path d="${shape}" fill="${NIGHT}"/><text x="${side === "left" ? s.m : 0}" y="${h / 2 + size * 0.2}" font-size="${size}" font-weight="600" fill="${ORANGE}" font-family="Avenir Next,Segoe UI Variable Display,Segoe UI,Inter,Roboto,Helvetica Neue,sans-serif">${text}</text></svg>
+  const tile = size * 1.2;
+  const x = side === "left" ? s.m : 0;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${text}"><path d="${shape}" fill="${NIGHT}"/><svg x="${x}" y="${n1(h / 2 - size * 0.15 - tile / 2)}" width="${n1(tile)}" height="${n1(tile)}" viewBox="0 0 128 128">${icon}</svg><text x="${n1(x + tile + size * 0.45)}" y="${h / 2 + size * 0.2}" font-size="${size}" font-weight="600" fill="${ORANGE}" font-family="Avenir Next,Segoe UI Variable Display,Segoe UI,Inter,Roboto,Helvetica Neue,sans-serif">${text}</text></svg>
 `;
 }
 
@@ -392,8 +397,8 @@ export function drawPanels(profile) {
       skyline: city(s, profile),
       tools: tools(s),
       connect: night(s, profile),
-      linkedin: link(s, "LinkedIn", "left"),
-      email: link(s, "Email", "right"),
+      linkedin: link(s, "LinkedIn", LOGOS.LinkedIn, "left"),
+      email: link(s, "Email", ENVELOPE, "right"),
     }).map(([name, svg]) => [`${name}${s.name}.svg`, svg]),
   );
 }
