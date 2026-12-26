@@ -287,11 +287,14 @@ Building production-style full-stack and AI-enabled applications through indepen
 
 ---
 
-## 🐍 Contribution Snake
+## 🏙️ Contribution Skyline
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/mohithadap-dotcom/mohithadap-dotcom/output/github-contribution-grid-snake-dark.svg"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/skyline-dark.svg">
+  <img src="./assets/skyline-light.svg" width="100%" alt="3D skyline of my GitHub contributions over the last year">
+</picture>
 
 </div>
 

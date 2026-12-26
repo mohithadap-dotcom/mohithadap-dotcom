@@ -1,0 +1,34 @@
+name: Contribution skyline
+
+concurrency:
+  group: skyline-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw skyline
+        run: node scripts/skyline.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/skyline-light.svg assets/skyline-dark.svg
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: redraw contribution skyline"
+          git pull --rebase
+          git push
