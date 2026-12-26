@@ -1,20 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-labelledby="title">
-<title id="title">45 contributions in the last year. Best day: 7 contributions on 4 Sept 2026.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" width="720" height="456" role="img" aria-labelledby="title">
+<title id="title">Contribution skyline. 45 contributions in the last year. Best day: 7 contributions on 4 Sept 2026.</title>
 <style>
-.l0 .f{fill:#ebedf0}.l0 .t{fill:#f3f4f6}.l0 .s{fill:#dcdfe3}
-.l1 .f{fill:#9be9a8}.l1 .t{fill:#bdf2c6}.l1 .s{fill:#7dcf8b}
-.l2 .f{fill:#40c463}.l2 .t{fill:#70d68a}.l2 .s{fill:#32a550}
-.l3 .f{fill:#30a14e}.l3 .t{fill:#52b56c}.l3 .s{fill:#24833d}
-.l4 .f{fill:#216e39}.l4 .t{fill:#2f8a4b}.l4 .s{fill:#18562b}
+text{font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif}
+.l0 .f{fill:#14244f}.l0 .t{fill:#1a2d60}.l0 .s{fill:#101d42}
+.l1 .f{fill:#4d62a8}.l1 .t{fill:#6d83c9}.l1 .s{fill:#3b4d8a}
+.l2 .f{fill:#a878a8}.l2 .t{fill:#c79bc4}.l2 .s{fill:#875d8b}
+.l3 .f{fill:#ee8d80}.l3 .t{fill:#ffb0a0}.l3 .s{fill:#c86d66}
+.l4 .f{fill:#ffc46b}.l4 .t{fill:#ffe1ab}.l4 .s{fill:#e39a3f}
 .b{transform-box:fill-box;transform-origin:50% 100%;animation:rise .8s cubic-bezier(.2,.9,.3,1.12) backwards}
 .late{animation:show .6s ease-out 2.2s backwards}
-.big{font:40px Georgia,"Times New Roman",serif;letter-spacing:-1px;fill:#1f2328}
-.small{font:17px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#59636e}
 @keyframes rise{from{transform:scaleY(0)}}
 @keyframes show{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.b,.late{animation:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<g class="b l0" style="animation-delay:0s"><path class="f" d="M67 330v-1.5h12.5v1.5z"/><path class="t" d="M67 328.5l6-4h12.5l-6 4z"/><path class="s" d="M79.5 330v-1.5l6-4v1.5z"/></g>
+
+<rect x="-9" y="-9" width="738" height="474" fill="#0a1637"/>
+<text x="48" y="113.7" font-size="58" font-weight="700" fill="#fff4e2">Contribution skyline</text>
+<g transform="translate(48 147.6) scale(0.6240)"><g class="b l0" style="animation-delay:0s"><path class="f" d="M67 330v-1.5h12.5v1.5z"/><path class="t" d="M67 328.5l6-4h12.5l-6 4z"/><path class="s" d="M79.5 330v-1.5l6-4v1.5z"/></g>
 <g class="b l0" style="animation-delay:0s"><path class="f" d="M84 330v-1.5h12.5v1.5z"/><path class="t" d="M84 328.5l6-4h12.5l-6 4z"/><path class="s" d="M96.5 330v-1.5l6-4v1.5z"/></g>
 <g class="b l0" style="animation-delay:0s"><path class="f" d="M101 330v-1.5h12.5v1.5z"/><path class="t" d="M101 328.5l6-4h12.5l-6 4z"/><path class="s" d="M113.5 330v-1.5l6-4v1.5z"/></g>
 <g class="b l0" style="animation-delay:0.1s"><path class="f" d="M118 330v-1.5h12.5v1.5z"/><path class="t" d="M118 328.5l6-4h12.5l-6 4z"/><path class="s" d="M130.5 330v-1.5l6-4v1.5z"/></g>
@@ -386,10 +388,10 @@
 <g class="b l0" style="animation-delay:1.5s"><path class="f" d="M883 384v-1.5h12.5v1.5z"/><path class="t" d="M883 382.5l6-4h12.5l-6 4z"/><path class="s" d="M895.5 384v-1.5l6-4v1.5z"/></g>
 <g class="b l4" style="animation-delay:1.5s"><path class="f" d="M900 384v-230h12.5v230z"/><path class="t" d="M900 154l6-4h12.5l-6 4z"/><path class="s" d="M912.5 384v-230l6-4v230z"/></g>
 <g class="late">
-<path d="M645.8 14V143" stroke="#1f2328" stroke-width="1.5"/>
-<circle cx="645.8" cy="143" r="3" fill="#1f2328"/>
-<text class="big" x="633.8" y="44" text-anchor="end">7 contributions</text>
-<text class="small" x="633.8" y="70" text-anchor="end">4 Sept 2026, best day</text>
+<path d="M645.8 14V143" stroke="#fff4e2" stroke-width="1.5"/>
+<circle cx="645.8" cy="143" r="3" fill="#fff4e2"/>
+<text x="633.8" y="55.6" text-anchor="end" font-size="54.4" font-weight="700" fill="#fff4e2">7 contributions</text>
+<text x="633.8" y="100.4" text-anchor="end" font-size="30.4" fill="#a9b6df">4 Sept 2026, best day</text>
 </g>
-<text class="small" x="16" y="416">45 contributions in the last year</text>
+<text x="16" y="428" font-size="30.4" fill="#a9b6df">45 contributions in the last year</text></g>
 </svg>

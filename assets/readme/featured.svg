@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 158" width="1200" height="158" role="img" aria-labelledby="title">
+<title id="title">Featured projects</title>
+<style>
+text{font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<rect x="-9" y="-9" width="1218" height="176" fill="#0a1637"/>
+<text x="72" y="90.2" font-size="46" font-weight="700" fill="#fff4e2">Featured projects</text>
+<text x="72" y="136" font-size="21" font-weight="400" fill="#a9b6df">My strongest recent work across AI and computer vision, full-stack systems, and real-world impact.</text>
+</svg>

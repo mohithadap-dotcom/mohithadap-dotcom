@@ -1,19 +1,14 @@
 // Draws the profile intro: first light over a mountain lake. The mountains are my
 // contribution year (one ridge per weekday, a peak for each busy day). The sun is orange
 // because Nagpur is the Orange City; it rises and becomes the O in my name.
-//
-//   GITHUB_TOKEN=... GITHUB_USER=name node scripts/intro.mjs
-//   node scripts/intro.mjs calendar.json     (offline, from a saved calendar)
-import { mkdirSync, writeFileSync } from "node:fs";
-import { loadCalendar } from "./calendar.mjs";
 
 const TAGLINE = ["Builds software for safer roads,", "faster hospitals and women's safety."];
 const PROJECTS = ["Security4Her", "Taskey-Harness", "Rakshak AI", "CarbonLedger", "NagarNetra"];
 
-const NIGHT = "#070d2b";
-const SHORE = "#0a1637";
-const TEXT = "#fff4e2";
-const SOFT = "#a9b6df";
+export const NIGHT = "#070d2b";
+export const SHORE = "#0a1637"; // carries on through the rest of the README
+export const TEXT = "#fff4e2";
+export const SOFT = "#a9b6df";
 const SKY = [[0, "#0f2257"], [0.34, "#2f4c8e"], [0.6, "#7d6fa6"], [0.78, "#e0818a"], [0.9, "#ffab6b"], [1, "#ffd896"]];
 const RIDGES = ["#eda08e", "#c67f90", "#92688f", "#635787", "#3d4a7c", "#24386a", "#142752"]; // far to near
 const MIST = "#ffc9a3";
@@ -99,9 +94,9 @@ function noise(seed, size) {
 }
 
 const STEP = 4;
-const line = (points) => points.map(([x, y]) => `${n1(x)} ${n1(y)}`).join("L");
+export const line = (points) => points.map(([x, y]) => `${n1(x)} ${n1(y)}`).join("L");
 
-function mountains({ w, water, scale }, weeks, best, sun) {
+export function mountains({ w, water, scale }, weeks, best, sun) {
   return RIDGES.map((_, i) => {
     const near = i / (RIDGES.length - 1);
     const peaks = weeks.flatMap((week, k) => {
@@ -193,7 +188,7 @@ function pines({ w, h, shore, scale }) {
   }
   const edge = [];
   for (let x = 0; x <= w; x += 20) edge.push([x, ground(x)]);
-  return `<path d="${trees}M${line(edge)}V${h}H0Z"/>`;
+  return `<path d="${trees}M${line(edge)}V${h + 9}H0Z"/>`;
 }
 
 // ---------------------------------------------------------------- the picture
@@ -233,7 +228,7 @@ function draw(layout, { totalContributions, weeks }) {
     `<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">${stops([[0.3, "#ff9f86", 0], [1, "#ff9f86", 0.5]])}</linearGradient>`,
     `<radialGradient id="mist">${stops([[0, MIST, 0.5], [0.5, MIST, 0.2], [1, MIST, 0]])}</radialGradient>`,
     `<mask id="reveal"><circle class="lit" cx="${n1(sun.x)}" cy="${n1(sun.y)}" r="${n1(w * 1.3)}" fill="url(#lit)"/></mask>`,
-    `<clipPath id="frame"><rect width="${w}" height="${h}" rx="${n1(22 * scale)}"/></clipPath>`,
+    `<clipPath id="frame"><rect width="${w}" height="${h + 60}" rx="${n1(22 * scale)}"/></clipPath>`,
     `<clipPath id="surface"><rect y="${water}" width="${w}" height="${h - water}"/></clipPath>`,
     ...range.map(({ ridge }, i) => {
       const top = Math.min(...ridge.map(([, y]) => y));
@@ -334,8 +329,8 @@ ${enter(1.3, words(layout.note, note, `fill="${SOFT}"`))}
 `;
 }
 
-const calendar = await loadCalendar(process.argv[2]);
-mkdirSync("assets", { recursive: true });
-writeFileSync("assets/intro.svg", draw(LAYOUTS.desktop, calendar));
-writeFileSync("assets/intro-mobile.svg", draw(LAYOUTS.mobile, calendar));
-console.log(`Drew intro from ${calendar.totalContributions} contributions`);
+/** The intro as [file name, svg], for desktop and phone. */
+export const drawIntro = (calendar) => [
+  ["intro.svg", draw(LAYOUTS.desktop, calendar)],
+  ["intro-mobile.svg", draw(LAYOUTS.mobile, calendar)],
+];

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title">
+<title id="title">Achievements</title>
+<style>
+text{font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<rect x="-9" y="-9" width="1218" height="378" fill="#0a1637"/>
+<text x="72" y="90.2" font-size="46" font-weight="700" fill="#fff4e2">Achievements</text>
+<text x="72" y="146.4" font-size="24.96" font-weight="600" fill="#ffb765">Hackathon Winner (2x)</text>
+<text x="72" y="182.4" font-size="21" font-weight="400" fill="#a9b6df">Two-time 3rd Place Hackathon</text>
+<text x="72" y="212.9" font-size="21" font-weight="400" fill="#a9b6df">Winner, demonstrating rapid</text>
+<text x="72" y="243.3" font-size="21" font-weight="400" fill="#a9b6df">prototyping and team</text>
+<text x="72" y="273.8" font-size="21" font-weight="400" fill="#a9b6df">collaboration under pressure.</text>
+<text x="440" y="146.4" font-size="24.96" font-weight="600" fill="#ffb765">AI-Assisted Product</text>
+<text x="440" y="178.9" font-size="24.96" font-weight="600" fill="#ffb765">Prototyping</text>
+<text x="440" y="214.9" font-size="21" font-weight="400" fill="#a9b6df">Strong track record of shipping</text>
+<text x="440" y="245.3" font-size="21" font-weight="400" fill="#a9b6df">AI-enabled civic-tech and</text>
+<text x="440" y="275.8" font-size="21" font-weight="400" fill="#a9b6df">geospatial products in hackathon</text>
+<text x="440" y="306.2" font-size="21" font-weight="400" fill="#a9b6df">timeframes.</text>
+<text x="808" y="146.4" font-size="24.96" font-weight="600" fill="#ffb765">Ongoing B.Tech, CSE</text>
+<text x="808" y="182.4" font-size="21" font-weight="400" fill="#a9b6df">Pursuing Computer Science</text>
+<text x="808" y="212.9" font-size="21" font-weight="400" fill="#a9b6df">Engineering at YCCE, Nagpur.</text>
+<text x="808" y="243.3" font-size="21" font-weight="400" fill="#a9b6df">Expected graduation: 2029.</text>
+</svg>

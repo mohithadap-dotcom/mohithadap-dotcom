@@ -1,37 +1,16 @@
-// Draws the contribution calendar as an animated 3D skyline (light and dark SVG).
-//
-//   GITHUB_TOKEN=... GITHUB_USER=name node scripts/skyline.mjs
-//   node scripts/skyline.mjs calendar.json     (offline, from a saved calendar)
-import { mkdirSync, writeFileSync } from "node:fs";
-import { loadCalendar } from "./calendar.mjs";
+// Draws the contribution calendar as an animated 3D skyline, in the colours of the intro's dawn.
+import { TEXT, SOFT } from "./intro.mjs";
 
 const LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
 
 // Each level is [front, top, side]
-const THEMES = {
-  light: {
-    text: "#1f2328",
-    muted: "#59636e",
-    levels: [
-      ["#ebedf0", "#f3f4f6", "#dcdfe3"],
-      ["#9be9a8", "#bdf2c6", "#7dcf8b"],
-      ["#40c463", "#70d68a", "#32a550"],
-      ["#30a14e", "#52b56c", "#24833d"],
-      ["#216e39", "#2f8a4b", "#18562b"],
-    ],
-  },
-  dark: {
-    text: "#f0f6fc",
-    muted: "#9198a1",
-    levels: [
-      ["#1b2129", "#232a33", "#151a21"],
-      ["#0e4429", "#17603b", "#0a331f"],
-      ["#006d32", "#0a8a43", "#005226"],
-      ["#26a641", "#46bd5f", "#1c8232"],
-      ["#39d353", "#6be480", "#2aa840"],
-    ],
-  },
-};
+const COLOURS = [
+  ["#14244f", "#1a2d60", "#101d42"],
+  ["#4d62a8", "#6d83c9", "#3b4d8a"],
+  ["#a878a8", "#c79bc4", "#875d8b"],
+  ["#ee8d80", "#ffb0a0", "#c86d66"],
+  ["#ffc46b", "#ffe1ab", "#e39a3f"],
+];
 
 const WIDTH = 1000;
 const GROUND = 384; // baseline of the front row
@@ -52,7 +31,8 @@ const formatDate = (date) =>
     timeZone: "UTC",
   });
 
-function draw({ totalContributions, weeks }, theme) {
+/** The drawing without its frame. `textScale` keeps words readable where the drawing is small. */
+export function skyline({ totalContributions, weeks }, textScale = 1) {
   const days = weeks.flatMap((week, col) =>
     week.contributionDays.map((day) => ({
       date: day.date,
@@ -96,41 +76,30 @@ function draw({ totalContributions, weeks }, theme) {
   const flip = lineX > WIDTH * 0.6; // keep the label inside the picture
   const labelX = lineX + (flip ? -12 : 12);
   const anchor = flip ? "end" : "start";
-  const colours = theme.levels
+  const colours = COLOURS
     .map(([f, t, s], i) => `.l${i} .f{fill:${f}}.l${i} .t{fill:${t}}.l${i} .s{fill:${s}}`)
     .join("\n");
 
   const leader = best.count
     ? `<g class="late">
-<path d="M${lineX} 14V${lineY}" stroke="${theme.text}" stroke-width="1.5"/>
-<circle cx="${lineX}" cy="${lineY}" r="3" fill="${theme.text}"/>
-<text class="big" x="${labelX}" y="44" text-anchor="${anchor}">${plural(best.count)}</text>
-<text class="small" x="${labelX}" y="70" text-anchor="${anchor}">${formatDate(best.date)}, best day</text>
+<path d="M${lineX} 14V${lineY}" stroke="${TEXT}" stroke-width="1.5"/>
+<circle cx="${lineX}" cy="${lineY}" r="3" fill="${TEXT}"/>
+<text x="${labelX}" y="${round(14 + 26 * textScale)}" text-anchor="${anchor}" font-size="${round(34 * textScale)}" font-weight="700" fill="${TEXT}">${plural(best.count)}</text>
+<text x="${labelX}" y="${round(14 + 54 * textScale)}" text-anchor="${anchor}" font-size="${round(19 * textScale)}" fill="${SOFT}">${formatDate(best.date)}, best day</text>
 </g>`
     : "";
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} 430" width="${WIDTH}" height="430" role="img" aria-labelledby="title">
-<title id="title">${plural(totalContributions)} in the last year. Best day: ${plural(best.count)} on ${formatDate(best.date)}.</title>
-<style>
-${colours}
+  return {
+    width: WIDTH,
+    height: 400 + 24 * textScale,
+    title: `${plural(totalContributions)} in the last year. Best day: ${plural(best.count)} on ${formatDate(best.date)}.`,
+    css: `${colours}
 .b{transform-box:fill-box;transform-origin:50% 100%;animation:rise .8s cubic-bezier(.2,.9,.3,1.12) backwards}
 .late{animation:show .6s ease-out 2.2s backwards}
-.big{font:40px Georgia,"Times New Roman",serif;letter-spacing:-1px;fill:${theme.text}}
-.small{font:17px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:${theme.muted}}
 @keyframes rise{from{transform:scaleY(0)}}
-@keyframes show{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.b,.late{animation:none}}
-</style>
-${buildings}
+@keyframes show{from{opacity:0}}`,
+    svg: `${buildings}
 ${leader}
-<text class="small" x="${LEFT}" y="416">${plural(totalContributions)} in the last year</text>
-</svg>
-`;
+<text x="${LEFT}" y="${round(396 + 20 * textScale)}" font-size="${round(19 * textScale)}" fill="${SOFT}">${plural(totalContributions)} in the last year</text>`,
+  };
 }
-
-const calendar = await loadCalendar(process.argv[2]);
-mkdirSync("assets", { recursive: true });
-for (const [name, theme] of Object.entries(THEMES)) {
-  writeFileSync(`assets/skyline-${name}.svg`, draw(calendar, theme));
-}
-console.log(`Drew ${plural(calendar.totalContributions)}`);

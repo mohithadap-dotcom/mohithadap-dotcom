@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 779" width="720" height="779" role="img" aria-labelledby="title">
+<title id="title">About me</title>
+<style>
+text{font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<rect x="-9" y="-9" width="738" height="797" fill="#0a1637"/>
+<text x="48" y="113.7" font-size="58" font-weight="700" fill="#fff4e2">About me</text>
+<text x="48" y="189.2" font-size="42.919999999999995" font-weight="400" fill="#a9b6df">I'm a <tspan font-weight="600" fill="#fff4e2">Computer Science</tspan></text>
+<text x="48" y="253.6" font-size="42.919999999999995" font-weight="400" fill="#a9b6df"><tspan font-weight="600" fill="#fff4e2">Engineering student and</tspan></text>
+<text x="48" y="318" font-size="42.919999999999995" font-weight="400" fill="#a9b6df"><tspan font-weight="600" fill="#fff4e2">software developer </tspan>based in</text>
+<text x="48" y="382.4" font-size="42.919999999999995" font-weight="400" fill="#a9b6df">Nagpur, India, focused on</text>
+<text x="48" y="446.8" font-size="42.919999999999995" font-weight="400" fill="#a9b6df">building full-stack</text>
+<text x="48" y="511.1" font-size="42.919999999999995" font-weight="400" fill="#a9b6df"><tspan font-weight="600" fill="#fff4e2">TypeScript/React</tspan></text>
+<text x="48" y="575.5" font-size="42.919999999999995" font-weight="400" fill="#a9b6df">applications, <tspan font-weight="600" fill="#fff4e2">Python/FastAPI</tspan></text>
+<text x="48" y="639.9" font-size="42.919999999999995" font-weight="400" fill="#a9b6df">backends, and <tspan font-weight="600" fill="#fff4e2">AI-enabled</tspan></text>
+<text x="48" y="704.3" font-size="42.919999999999995" font-weight="400" fill="#a9b6df"><tspan font-weight="600" fill="#fff4e2">civic-tech tools.</tspan></text>
+</svg>

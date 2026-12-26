@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 856" width="720" height="856" role="img" aria-labelledby="title">
+<title id="title">Achievements</title>
+<style>
+text{font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<rect x="-9" y="-9" width="738" height="874" fill="#0a1637"/>
+<text x="48" y="113.7" font-size="58" font-weight="700" fill="#fff4e2">Achievements</text>
+<text x="48" y="186.5" font-size="38.480000000000004" font-weight="600" fill="#ffb765">Hackathon Winner (2x)</text>
+<text x="48" y="239.4" font-size="33" font-weight="400" fill="#a9b6df">Two-time 3rd Place Hackathon Winner,</text>
+<text x="48" y="287.3" font-size="33" font-weight="400" fill="#a9b6df">demonstrating rapid prototyping and team</text>
+<text x="48" y="335.1" font-size="33" font-weight="400" fill="#a9b6df">collaboration under pressure.</text>
+<text x="48" y="412" font-size="38.480000000000004" font-weight="600" fill="#ffb765">AI-Assisted Product Prototyping</text>
+<text x="48" y="465" font-size="33" font-weight="400" fill="#a9b6df">Strong track record of shipping</text>
+<text x="48" y="512.9" font-size="33" font-weight="400" fill="#a9b6df">AI-enabled civic-tech and geospatial</text>
+<text x="48" y="560.7" font-size="33" font-weight="400" fill="#a9b6df">products in hackathon timeframes.</text>
+<text x="48" y="637.6" font-size="38.480000000000004" font-weight="600" fill="#ffb765">Ongoing B.Tech, CSE</text>
+<text x="48" y="690.6" font-size="33" font-weight="400" fill="#a9b6df">Pursuing Computer Science Engineering</text>
+<text x="48" y="738.4" font-size="33" font-weight="400" fill="#a9b6df">at YCCE, Nagpur. Expected graduation:</text>
+<text x="48" y="786.3" font-size="33" font-weight="400" fill="#a9b6df">2029.</text>
+</svg>

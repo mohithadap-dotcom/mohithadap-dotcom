@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="720" height="130" role="img" aria-labelledby="title">
+<title id="title">Browse all repositories</title>
+<style>
+text{font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<rect x="-9" y="-9" width="738" height="148" fill="#0a1637"/>
+<rect x="110" y="14" width="500" height="70" rx="35" fill="none" stroke="#ffb765" stroke-width="2"/>
+<text x="360" y="61.95" font-size="37" font-weight="600" fill="#ffb765" text-anchor="middle">Browse all repositories</text>
+</svg>
