@@ -386,6 +386,7 @@ text{font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",Inter,Robo
 <g class="b l0" style="animation-delay:1.4s"><path class="f" d="M849 384v-1.5h12.5v1.5z"/><path class="t" d="M849 382.5l6-4h12.5l-6 4z"/><path class="s" d="M861.5 384v-1.5l6-4v1.5z"/></g>
 <g class="b l0" style="animation-delay:1.4s"><path class="f" d="M866 384v-1.5h12.5v1.5z"/><path class="t" d="M866 382.5l6-4h12.5l-6 4z"/><path class="s" d="M878.5 384v-1.5l6-4v1.5z"/></g>
 <g class="b l4" style="animation-delay:1.5s"><path class="f" d="M883 384v-230h12.5v230z"/><path class="t" d="M883 154l6-4h12.5l-6 4z"/><path class="s" d="M895.5 384v-230l6-4v230z"/></g>
+<g class="b l0" style="animation-delay:1.5s"><path class="f" d="M900 384v-1.5h12.5v1.5z"/><path class="t" d="M900 382.5l6-4h12.5l-6 4z"/><path class="s" d="M912.5 384v-1.5l6-4v1.5z"/></g>
 <g class="late">
 <path d="M892.3 14V152" stroke="#fff4e2" stroke-width="1.5"/>
 <circle cx="892.3" cy="152" r="3" fill="#fff4e2"/>
